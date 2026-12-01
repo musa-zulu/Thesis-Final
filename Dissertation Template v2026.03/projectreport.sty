@@ -105,14 +105,29 @@ breaklinks=true,
 % ------------------------------------------------------------------------------
 % Headers and footers
 % ------------------------------------------------------------------------------	
+% \usepackage{fancyhdr}
+% \pagestyle{fancy}   
+% \setlength{\headheight}{14.5pt}
+% \renewcommand{\headrulewidth}{0.3pt}
+% \renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+% \renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}   
+% \fancyhead[LE,RO]{\rightmark} 
+% \fancyhead[LO,RE]{\leftmark} 
+
 \usepackage{fancyhdr}
-\pagestyle{fancy}   
-\setlength{\headheight}{14.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{24pt} % Increased to allow 2 lines if a title wraps
 \renewcommand{\headrulewidth}{0.3pt}
+
 \renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
-\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}   
-% \fancyhead[LE,RO]{\rightmark} ---- headers
-% \fancyhead[LO,RE]{\leftmark} ---- headers
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\parbox[b]{0.6\textwidth}{\raggedleft\small\itshape\nouppercase{\rightmark}}}
+\fancyfoot[C]{\thepage}
+
+
 
 % ------------------------------------------------------------------------------
 % Title page
